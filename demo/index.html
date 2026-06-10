@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breathe — Focus Orb · Live Demo</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+  <main class="page">
+    <header class="hero">
+      <div class="hero-orb"></div>
+      <h1>Breathe — Focus Orb</h1>
+      <p class="tagline">Gently recaptures your focus with breathwork when you drift away.</p>
+      <p class="sub">
+        This page runs the full on-device pipeline — MediaPipe face mesh, gaze tracking, and
+        phone detection — exactly as the Chrome extension does. Nothing leaves your machine.
+      </p>
+      <button id="btn-start" class="btn-start">▶&nbsp; Start the demo</button>
+      <p class="hint" id="start-hint">Your browser will ask for camera access.</p>
+    </header>
+
+    <section class="explainer" id="explainer" hidden>
+      <h2>Try it</h2>
+      <ol>
+        <li><strong>Look away</strong> from the screen (or hold up your phone) and keep reading the room…</li>
+        <li>After <span id="threshold-echo">6</span> seconds, a ripple animation washes over the page.</li>
+        <li>A <strong>breathing orb</strong> appears bottom-left — follow it: inhale, hold, exhale.</li>
+        <li>Look back at the screen for a few seconds and the orb fades away.</li>
+        <li><strong>Right-click the orb</strong> to change the breathing pattern and colors.</li>
+      </ol>
+      <p class="sub">
+        Keep reading this text to stay "focused" — the gaze tracker can tell the difference
+        between reading and looking off-screen.
+      </p>
+      <h2>How it works</h2>
+      <p class="sub">
+        Camera frames are analysed ~15× per second. A 478-point face mesh estimates where your
+        irises point relative to your eye corners; an EfficientDet model watches for phones.
+        When either signal says "not focused" for long enough, the breathing exercise triggers.
+        A cooldown stops it from nagging.
+      </p>
+    </section>
+  </main>
+
+  <!-- ── Telemetry HUD ─────────────────────────────────── -->
+  <aside class="hud" id="hud" hidden>
+    <div class="hud-head">
+      <span class="hud-title">LIVE PIPELINE</span>
+      <span class="state-badge" id="state-badge">STARTING…</span>
+    </div>
+
+    <canvas id="preview" width="320" height="240"></canvas>
+
+    <div class="metrics">
+      <div class="metric"><span class="m-label">gaze x</span><span class="m-val" id="m-gaze-x">—</span></div>
+      <div class="metric"><span class="m-label">gaze y</span><span class="m-val" id="m-gaze-y">—</span></div>
+      <div class="metric"><span class="m-label">head x</span><span class="m-val" id="m-head-x">—</span></div>
+      <div class="metric"><span class="m-label">phone</span><span class="m-val" id="m-phone">—</span></div>
+      <div class="metric"><span class="m-label">fps</span><span class="m-val" id="m-fps">—</span></div>
+      <div class="metric"><span class="m-label">trigger in</span><span class="m-val" id="m-countdown">—</span></div>
+    </div>
+
+    <div class="controls">
+      <label>Trigger after
+        <select id="sel-threshold">
+          <option value="3000">3 s</option>
+          <option value="6000" selected>6 s</option>
+          <option value="10000">10 s</option>
+          <option value="20000">20 s (extension default)</option>
+        </select>
+      </label>
+      <label>Sensitivity
+        <select id="sel-sensitivity">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <button id="btn-trigger" class="btn-mini" title="Fire the breathing sequence without waiting">Trigger now</button>
+    </div>
+
+    <div class="log" id="log"></div>
+  </aside>
+
+  <div class="load-error" id="load-error" hidden></div>
+
+  <!-- MediaPipe Face Mesh (classic script). The Tasks Vision bundle is an
+       ES module and is import()ed lazily by demo.js instead. -->
+  <script src="lib/face_mesh/face_mesh.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

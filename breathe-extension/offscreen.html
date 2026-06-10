@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Breathe — CV pipeline</title>
+</head>
+<body>
+  <!-- No visible UI. Camera frames are processed off-DOM and never rendered. -->
+  <video id="cam-video" autoplay playsinline muted style="display:none"></video>
+  <canvas id="cam-canvas" width="320" height="240" style="display:none"></canvas>
+
+  <!-- MediaPipe Face Mesh (classic script). The Tasks Vision bundle is an
+       ES module and is import()ed lazily by offscreen.js instead. -->
+  <script src="lib/face_mesh/face_mesh.js"></script>
+
+  <script src="offscreen.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Breathe — Camera access</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: #0e0e12;
+      font-family: -apple-system, 'Segoe UI', sans-serif;
+      color: rgba(255,255,255,0.82);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 360px;
+      text-align: center;
+      padding: 36px 34px;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+    }
+
+    .orb {
+      width: 64px; height: 64px; border-radius: 50%;
+      margin: 0 auto 20px;
+      background: radial-gradient(circle at 35% 35%, #8ecfff, #4a9eff 45%, #1a6ee0 75%, #0d4db8);
+      box-shadow: 0 0 32px rgba(74,158,255,0.45);
+    }
+
+    h1 {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 22px;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4a9eff, #1a6ee0);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.55; cursor: default; }
+
+    .btn-secondary {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.08);
+      border: 0.5px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.72);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+    .status {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 0.5px solid rgba(255,255,255,0.07);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+    .status.error  { color: rgba(244,63,94,0.8); }
+    .status.success { color: rgba(16,185,129,0.85); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="orb"></div>
+    <h1>Breathe needs your camera</h1>
+    <p>
+      Camera frames are analysed entirely on-device — nothing is ever recorded
+      or sent anywhere. Grant access below so Breathe can watch for when your
+      gaze drifts or a phone appears, then guide you back to focus.
+      <br><br>
+      <strong style="color: rgba(255,255,255,0.65);">Important:</strong> if Chrome asks, choose
+      <strong style="color: rgba(255,255,255,0.65);">"Allow on every visit"</strong> — one-time
+      access stops working as soon as this tab closes.
+    </p>
+    <button class="btn-primary" id="btn-allow">Allow camera access</button>
+    <button class="btn-secondary" id="btn-retry" hidden>Try again</button>
+    <div class="status error" id="status-error" hidden>
+      Camera access was denied or unavailable. Check that your system and
+      browser camera permissions allow Chrome, then try again.
+    </div>
+    <div class="status success" id="status-success" hidden>
+      Camera access granted — you can close this tab.
+    </div>
+  </div>
+
+  <script src="camera-permission.js"></script>
+</body>
+</html>

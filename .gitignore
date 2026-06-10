@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+breathe-extension-clean.zip
+
+# legacy pre-rewrite file backups, not part of the project
+existing-files/
